@@ -24,6 +24,15 @@
         "scripts/check-tree.mjs"
       ]
     },
+    "singleUseFiles": {
+      "symbolExempt": [
+        "apps/api/src/app.ts",
+        "apps/api/src/db/database.ts",
+        "apps/api/src/modules/card-project/cardProjectRepository.ts",
+        "apps/api/src/modules/card-project/cardProjectRoutes.ts",
+        "apps/web/src/router/index.ts"
+      ]
+    },
     "verify": {
       "nestedParallel": [],
       "longRunning": ["lint", "tsc", "test", "build", "prettier:check"],

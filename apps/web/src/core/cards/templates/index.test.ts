@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { createCardDocument } from "../createCardDocument";
-import { renderCardDocument } from "../renderCardDocument";
 import {
+  createCardDocument,
   UnsupportedCardFieldError,
   updateCardFields,
-} from "../updateCardFields";
+} from "../cardTypes";
+import { renderCardDocument } from "../renderCardDocument";
 import { CARD_TEMPLATES, getCardTemplate } from ".";
 
 describe("card templates", () => {
@@ -38,7 +38,7 @@ describe("card templates", () => {
 
 describe("createCardDocument", () => {
   it("creates a Simple document with editable starter content", () => {
-    const document = createCardDocument("simple");
+    const document = createCardDocument(getCardTemplate("simple"));
 
     expect(document.templateId).toBe("simple");
     expect(document.fields.fullName).toBe("Alex Morgan");
@@ -47,15 +47,15 @@ describe("createCardDocument", () => {
   });
 
   it("creates a QR Code document with a destination URL", () => {
-    const document = createCardDocument("qr-code");
+    const document = createCardDocument(getCardTemplate("qr-code"));
 
     expect(document.templateId).toBe("qr-code");
     expect(document.fields.qrUrl).toBe("https://example.com");
   });
 
   it("returns separate field objects for separate documents", () => {
-    const first = createCardDocument("simple");
-    const second = createCardDocument("simple");
+    const first = createCardDocument(getCardTemplate("simple"));
+    const second = createCardDocument(getCardTemplate("simple"));
 
     expect(first).not.toBe(second);
     expect(first.fields).not.toBe(second.fields);
@@ -64,11 +64,15 @@ describe("createCardDocument", () => {
 
 describe("updateCardFields", () => {
   it("updates fields without mutating the original document", () => {
-    const original = createCardDocument("simple");
-    const updated = updateCardFields(original, {
-      fullName: "Jordan Lee",
-      email: "jordan@example.com",
-    });
+    const original = createCardDocument(getCardTemplate("simple"));
+    const updated = updateCardFields(
+      getCardTemplate(original.templateId),
+      original,
+      {
+        fullName: "Jordan Lee",
+        email: "jordan@example.com",
+      },
+    );
 
     expect(updated.templateId).toBe("simple");
     expect(updated.fields.fullName).toBe("Jordan Lee");
@@ -78,18 +82,24 @@ describe("updateCardFields", () => {
   });
 
   it("does not let Simple documents acquire a QR field", () => {
-    const document = createCardDocument("simple");
+    const document = createCardDocument(getCardTemplate("simple"));
 
     expect(() =>
-      updateCardFields(document, { qrUrl: "https://example.com" }),
+      updateCardFields(getCardTemplate(document.templateId), document, {
+        qrUrl: "https://example.com",
+      }),
     ).toThrow(UnsupportedCardFieldError);
   });
 
   it("preserves the chosen template when updating fields", () => {
-    const original = createCardDocument("qr-code");
-    const updated = updateCardFields(original, {
-      fullName: "Jordan Lee",
-    });
+    const original = createCardDocument(getCardTemplate("qr-code"));
+    const updated = updateCardFields(
+      getCardTemplate(original.templateId),
+      original,
+      {
+        fullName: "Jordan Lee",
+      },
+    );
 
     expect(updated.templateId).toBe("qr-code");
   });
@@ -97,7 +107,9 @@ describe("updateCardFields", () => {
 
 describe("renderCardDocument", () => {
   it("renders a 90 by 50 mm Simple card without depending on a UI framework", () => {
-    const model = renderCardDocument(createCardDocument("simple"));
+    const model = renderCardDocument(
+      createCardDocument(getCardTemplate("simple")),
+    );
 
     expect(model).toMatchObject({
       width: 90,
@@ -110,7 +122,7 @@ describe("renderCardDocument", () => {
   });
 
   it("emits a QR render node containing the selected destination", () => {
-    const document = createCardDocument("qr-code", {
+    const document = createCardDocument(getCardTemplate("qr-code"), {
       qrUrl: "https://portfolio.example",
     });
     const model = renderCardDocument(document);
@@ -123,7 +135,7 @@ describe("renderCardDocument", () => {
   });
 
   it("omits text and QR nodes whose content is blank", () => {
-    const document = createCardDocument("qr-code", {
+    const document = createCardDocument(getCardTemplate("qr-code"), {
       fullName: "",
       qrUrl: "",
     });
