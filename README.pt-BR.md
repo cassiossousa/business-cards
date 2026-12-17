@@ -10,11 +10,13 @@ technologies:
   - Fastify
   - SQLite
   - Vitest
+  - ESLint
+  - Prettier
 summary:
   - Frontend Vue 3 + TypeScript com Vite e Vue Router
   - API Fastify + TypeScript com persistência em SQLite (better-sqlite3)
   - Temas claro, escuro e do sistema persistidos no localStorage
-  - Arquitetura em camadas: UI/HTTP, service (validação), repository (SQL)
+  - "Arquitetura em camadas: UI/HTTP, service (validação), repository (SQL)"
 highlights:
   - Separação em camadas service/repository com testes HTTP via `inject` do Fastify
   - Thresholds de cobertura de 70% por arquivo aplicados pelo Vitest na CI
