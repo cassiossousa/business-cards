@@ -1,14 +1,14 @@
-import {
-  CARD_TEMPLATE_FIELD_KEYS,
-  createEmptyCardProjectFields,
-  isCardTemplateId,
-  type CardProjectFields,
-  type CardTemplateId,
-} from "./cardProjectTypes.js";
 import type {
   CardProject,
   CardProjectRepository,
 } from "./cardProjectRepository.js";
+import {
+  CARD_TEMPLATE_FIELD_KEYS,
+  type CardProjectFields,
+  type CardTemplateId,
+  createEmptyCardProjectFields,
+  isCardTemplateId,
+} from "./cardProjectTypes.js";
 
 export const MAX_CARD_PROJECT_NAME_LENGTH = 80;
 export const MAX_CARD_FIELD_LENGTH = 200;

@@ -14,7 +14,7 @@ describe("ProjectListState", () => {
 
     expect(wrapper.get("[aria-busy]").exists()).toBe(true);
     expect(wrapper.find(".skeleton-list").exists()).toBe(false);
-    expect(wrapper.text()).not.toContain("Loading projects…");
+    expect(wrapper.text()).not.toContain("Loading projects...");
   });
 
   it("shows the skeleton and status after the loading delay", () => {
@@ -26,7 +26,7 @@ describe("ProjectListState", () => {
     });
 
     expect(wrapper.findAll(".skeleton-list li")).toHaveLength(3);
-    expect(wrapper.get('[role="status"]').text()).toBe("Loading projects…");
+    expect(wrapper.get('[role="status"]').text()).toBe("Loading projects...");
     expect(wrapper.find(".skeleton-list").attributes("aria-hidden")).toBe(
       "true",
     );

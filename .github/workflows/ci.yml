@@ -1,23 +1,30 @@
-name: CI
+name: ci
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
+  # Required ceiling for the reusable workflows below: secrets-scan's
+  # gitleaks job requests pull-requests: read.
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run tsc
-      - run: npm run lint
-      - run: npm run prettier:check
-      - run: npm run build
+    # zizmor's unpinned-uses audit requires a commit SHA, not a tag.
+    # Bump the SHA and the trailing version comment together on releases.
+    uses: cassiossousa/dev-standards/.github/workflows/node-verify.yml@20edad6f71e1304f2cbe567eeb3659a905bb8497 # v1.1.0-42-g20edad6
+    with:
+      verify-command: npm run verify-all
+
+  secrets:
+    uses: cassiossousa/dev-standards/.github/workflows/secrets-scan.yml@20edad6f71e1304f2cbe567eeb3659a905bb8497 # v1.1.0-42-g20edad6
+
+  workflows:
+    uses: cassiossousa/dev-standards/.github/workflows/workflow-security.yml@20edad6f71e1304f2cbe567eeb3659a905bb8497 # v1.1.0-42-g20edad6

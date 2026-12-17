@@ -1,6 +1,6 @@
 import cors from "@fastify/cors";
-import Fastify, { type FastifyInstance } from "fastify";
 import type Database from "better-sqlite3";
+import Fastify, { type FastifyError, type FastifyInstance } from "fastify";
 
 import { createCardProjectRepository } from "./modules/card-project/cardProjectRepository.js";
 import { cardProjectRoutes } from "./modules/card-project/cardProjectRoutes.js";
@@ -8,15 +8,17 @@ import { createCardProjectService } from "./modules/card-project/cardProjectServ
 
 export interface BuildAppOptions {
   database: Database.Database;
-  webOrigin?: string;
+  corsOrigin?: string;
+  logger?: boolean;
 }
 
 export function buildApp({
   database,
-  webOrigin = "http://localhost:5173",
+  corsOrigin = "http://localhost:5173",
+  logger = false,
 }: BuildAppOptions): FastifyInstance {
   const app = Fastify({
-    logger: false,
+    logger,
     ajv: {
       customOptions: {
         coerceTypes: false,
@@ -29,11 +31,11 @@ export function buildApp({
   const service = createCardProjectService(repository);
 
   void app.register(cors, {
-    origin: webOrigin,
+    origin: corsOrigin,
     methods: ["GET", "HEAD", "POST", "PUT", "DELETE", "OPTIONS"],
   });
 
-  app.setErrorHandler((error, request, reply) => {
+  app.setErrorHandler<FastifyError>((error, request, reply) => {
     if (error.validation) {
       return reply.code(400).send({
         error: {

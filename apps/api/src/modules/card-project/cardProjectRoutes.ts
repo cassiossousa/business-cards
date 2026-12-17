@@ -1,10 +1,10 @@
 import type { FastifyInstance, FastifyReply } from "fastify";
 
 import {
+  type CardProjectService,
   InvalidCardProjectFieldsError,
   InvalidCardProjectNameError,
   InvalidCardTemplateError,
-  type CardProjectService,
 } from "./cardProjectService.js";
 import type { CardTemplateId } from "./cardProjectTypes.js";
 
@@ -63,7 +63,7 @@ function hasTemplateId(value: unknown): boolean {
     typeof value === "object" &&
     value !== null &&
     !Array.isArray(value) &&
-    Object.prototype.hasOwnProperty.call(value, "templateId")
+    Object.hasOwn(value, "templateId")
   );
 }
 

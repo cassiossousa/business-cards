@@ -61,14 +61,6 @@ const emit = defineEmits<{
 </template>
 
 <style scoped>
-.card {
-  padding: var(--space-6);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-}
-
 .card-title {
   margin: 0 0 var(--space-4);
   font: var(--font-h3);
@@ -81,11 +73,5 @@ const emit = defineEmits<{
 
 .form-feedback[data-tone="error"] {
   color: var(--danger);
-}
-
-@media (max-width: 560px) {
-  .card {
-    padding: var(--space-4);
-  }
 }
 </style>

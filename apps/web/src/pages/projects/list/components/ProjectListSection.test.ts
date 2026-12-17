@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
-import { createMemoryHistory, createRouter } from "vue-router";
-import { defineComponent, h } from "vue";
 import { describe, expect, it } from "vitest";
+import { defineComponent, h } from "vue";
+import { createMemoryHistory, createRouter } from "vue-router";
 
 import type { CardProject } from "../../../../api/types";
 import type { ProjectFeedback, ProjectLoadState } from "../useProjectList";
@@ -79,7 +79,7 @@ describe("ProjectListSection", () => {
       showLoadingState: true,
     });
 
-    expect(wrapper.text()).toContain("Loading projects…");
+    expect(wrapper.text()).toContain("Loading projects...");
     expect(wrapper.findAll(".skeleton-list li")).toHaveLength(3);
   });
 

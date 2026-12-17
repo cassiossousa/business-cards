@@ -18,7 +18,7 @@ const emit = defineEmits<{
         <li v-for="index in 3" :key="index"></li>
       </ul>
 
-      <p class="state-panel" role="status">Loading projects…</p>
+      <p class="state-panel" role="status">Loading projects...</p>
     </template>
   </div>
 

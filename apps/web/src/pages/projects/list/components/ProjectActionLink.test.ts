@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
-import { createMemoryHistory, createRouter } from "vue-router";
-import { defineComponent, h } from "vue";
 import { describe, expect, it } from "vitest";
+import { defineComponent, h } from "vue";
+import { createMemoryHistory, createRouter } from "vue-router";
 
 import ProjectActionLink from "./ProjectActionLink.vue";
 

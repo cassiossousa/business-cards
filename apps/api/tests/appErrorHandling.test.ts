@@ -9,10 +9,7 @@ let database: Database.Database | undefined;
 let app: FastifyInstance | undefined;
 
 async function startApp(
-  options: {
-    corsOrigin?: string;
-    logger?: boolean;
-  } = {},
+  options: { corsOrigin?: string; logger?: boolean } = {},
 ): Promise<void> {
   database = createDatabase(":memory:");
   app = await buildApp({

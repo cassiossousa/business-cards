@@ -20,19 +20,37 @@
     "lint": "eslint .",
     "prettier": "prettier --write .",
     "prettier:check": "prettier --check .",
+    "fix-fast": "oxlint --fix --deny-warnings -D correctness -D suspicious . && biome check --write .",
+    "lint-staged": "lint-staged",
+    "standards:sync": "node .standards/sync/sync-standards.mjs apply",
+    "standards:check": "node .standards/sync/sync-standards.mjs check",
+    "check-standards-drift": "node .standards/sync/sync-standards.mjs check",
+    "verify": "node scripts/verify-all.mjs --parallel --keep-going",
+    "verify-all": "node scripts/verify-all.mjs --parallel --keep-going",
+    "verify-pre-commit": "node scripts/verify-pre-commit.mjs",
+    "verify-pre-push": "node scripts/verify-all.mjs --suite push",
+    "check-ascii": "node scripts/check-ascii.mjs",
+    "check-data-literals": "node scripts/check-data-literals.mjs",
+    "check-dependency-versions": "node scripts/check-dependency-versions.mjs",
+    "check-diff-size": "node scripts/check-diff-size.mjs",
+    "check-duplicate-code": "node scripts/check-duplicate-code.mjs",
+    "check-environment-variables": "node scripts/check-environment-variables.mjs",
+    "check-gate-specs": "node scripts/check-gate-specs.mjs",
+    "check-script-orchestration": "node scripts/check-script-orchestration.mjs",
+    "check-single-use-files": "node scripts/check-single-use-files.mjs",
+    "check-supply-chain": "node scripts/check-supply-chain.mjs",
+    "check-tree": "node scripts/check-tree.mjs",
+    "check-vocabulary": "node scripts/check-vocabulary.mjs",
+    "check-secrets": "secretlint \"**/*.{ts,tsx,js,jsx,mjs,cjs,vue,json,jsonc,md,mdx,yml,yaml,css,html,env,example}\"",
+    "confirm-allowlist": "node scripts/confirm-allowlist.mjs",
     "prepare": "husky"
   },
-  "lint-staged": {
-    "*.{js,mjs,cjs,ts,vue}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.{css,html,json,md,yml,yaml}": "prettier --write"
-  },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@commitlint/cli": "21.2.3",
     "@commitlint/config-conventional": "21.2.3",
     "@eslint/js": "10.0.1",
+    "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
     "concurrently": "10.0.6",
     "eslint": "10.12.0",
     "eslint-import-resolver-typescript": "4.4.5",
@@ -40,8 +58,11 @@
     "eslint-plugin-vue": "10.11.1",
     "globals": "17.13.0",
     "husky": "9.1.7",
+    "jscpd": "5.4.3",
     "lint-staged": "17.6.0",
+    "oxlint": "1.97.0",
     "prettier": "3.9.9",
+    "secretlint": "14.1.0",
     "typescript-eslint": "8.71.1"
   }
 }

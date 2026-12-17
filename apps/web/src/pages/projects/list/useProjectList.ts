@@ -1,11 +1,10 @@
 import { onMounted, onUnmounted, ref } from "vue";
-
-import type { CardProject } from "../../../api/types";
 import {
   ApiError,
   deleteProject,
   listProjects,
 } from "../../../api/projectsApi";
+import type { CardProject } from "../../../api/types";
 
 export type ProjectLoadState = "loading" | "error" | "ready";
 

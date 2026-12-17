@@ -1,14 +1,13 @@
 import { flushPromises, mount, type VueWrapper } from "@vue/test-utils";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, h, nextTick } from "vue";
 import { createMemoryHistory, createRouter } from "vue-router";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-import type { CardProject } from "../../../api/types";
 import {
   ApiError,
   deleteProject,
   listProjects,
 } from "../../../api/projectsApi";
+import type { CardProject } from "../../../api/types";
 import ProjectListPage from "./ProjectListPage.vue";
 
 const RouteStub = defineComponent({
@@ -28,6 +27,8 @@ vi.mock("../../../api/projectsApi", async (importOriginal) => {
 
 const listProjectsMock = vi.mocked(listProjects);
 const deleteProjectMock = vi.mocked(deleteProject);
+
+const noopResolve = (): void => {};
 
 function project(overrides: Partial<CardProject> = {}): CardProject {
   return {
@@ -141,7 +142,7 @@ describe("ProjectListPage", () => {
 
     vi.useFakeTimers();
 
-    let resolveList: (value: { projects: CardProject[] }) => void = () => {};
+    let resolveList: (value: { projects: CardProject[] }) => void = noopResolve;
 
     listProjectsMock.mockReturnValue(
       new Promise((resolve) => {
@@ -159,12 +160,12 @@ describe("ProjectListPage", () => {
       await vi.advanceTimersByTimeAsync(0);
       await nextTick();
 
-      expect(wrapper.text()).not.toContain("Loading projects…");
+      expect(wrapper.text()).not.toContain("Loading projects...");
 
       await vi.advanceTimersByTimeAsync(150);
       await nextTick();
 
-      expect(wrapper.text()).toContain("Loading projects…");
+      expect(wrapper.text()).toContain("Loading projects...");
 
       resolveList({
         projects: [project()],
@@ -174,7 +175,7 @@ describe("ProjectListPage", () => {
       await flushPromises();
 
       expect(wrapper.text()).toContain("Studio cards");
-      expect(wrapper.text()).not.toContain("Loading projects…");
+      expect(wrapper.text()).not.toContain("Loading projects...");
     } finally {
       wrapper.unmount();
       vi.useRealTimers();

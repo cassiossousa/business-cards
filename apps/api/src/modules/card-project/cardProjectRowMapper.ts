@@ -1,10 +1,10 @@
+import type { CardProject } from "./cardProjectRepository.js";
 import {
-  createEmptyCardProjectFields,
-  isCardTemplateId,
   type CardProjectFields,
   type CardTemplateId,
+  createEmptyCardProjectFields,
+  isCardTemplateId,
 } from "./cardProjectTypes.js";
-import type { CardProject } from "./cardProjectRepository.js";
 
 export interface CardProjectRow {
   id: string;
@@ -51,10 +51,7 @@ function parseCardProjectFields(
   }
 
   for (const [key, value] of Object.entries(parsed)) {
-    if (
-      Object.prototype.hasOwnProperty.call(fields, key) &&
-      typeof value === "string"
-    ) {
+    if (Object.hasOwn(fields, key) && typeof value === "string") {
       fields[key as keyof CardProjectFields] = value;
     }
   }

@@ -1,5 +1,5 @@
-import { createMemoryHistory } from "vue-router";
 import { describe, expect, it } from "vitest";
+import { createMemoryHistory } from "vue-router";
 
 import ProjectFormPage from "../pages/projects/form/ProjectFormPage.vue";
 import ProjectListPage from "../pages/projects/list/ProjectListPage.vue";

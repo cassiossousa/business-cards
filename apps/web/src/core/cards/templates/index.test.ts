@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
-
-import { CARD_TEMPLATES, getCardTemplate } from ".";
 import { createCardDocument } from "../createCardDocument";
 import { renderCardDocument } from "../renderCardDocument";
 import {
-  updateCardFields,
   UnsupportedCardFieldError,
+  updateCardFields,
 } from "../updateCardFields";
+import { CARD_TEMPLATES, getCardTemplate } from ".";
 
 describe("card templates", () => {
   it("exposes Simple and QR Code templates", () => {

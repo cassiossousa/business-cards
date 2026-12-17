@@ -29,3 +29,7 @@ Thumbs.db
 
 # VSCode
 .vscode/
+
+# dev-standards hook state
+.pre-commit-failed.log
+.verify-all-failed.log

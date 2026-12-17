@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { getCardTemplate } from "../../../../core/cards/templates";
 import type {
   CardFieldKey,
   CardFields,
   CardTemplateId,
 } from "../../../../core/cards/cardTypes";
+import { getCardTemplate } from "../../../../core/cards/templates";
 
 const props = defineProps<{
   templateId: CardTemplateId;
@@ -98,16 +98,7 @@ function updateField(key: CardFieldKey, event: Event): void {
 }
 
 .field {
-  display: flex;
   min-width: 0;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.field label {
-  color: var(--text-primary);
-  font-size: var(--text-sm);
-  font-weight: 500;
 }
 
 .field input {
@@ -136,14 +127,5 @@ function updateField(key: CardFieldKey, event: Event): void {
 
 .field-hint {
   margin: var(--space-3) 0 0;
-  color: var(--text-secondary);
-  font-size: var(--text-xs);
-  line-height: 1.5;
-}
-
-@media (max-width: 560px) {
-  .field-list {
-    grid-template-columns: 1fr;
-  }
 }
 </style>

@@ -10,6 +10,13 @@ export default tseslint.config(
       "**/node_modules/**",
       "**/dist/**",
       "**/coverage/**",
+      ".standards/**",
+      // Vendored dev-standards content is canonical upstream bytes - the
+      // drift gate polices it, so repo linters must never rewrite it.
+      "scripts/**",
+      "orchestrators/**",
+      "lint-staged.config.mjs",
+      "commitlint.config.mjs",
       "package-lock.json",
       "apps/web/public/**",
     ],

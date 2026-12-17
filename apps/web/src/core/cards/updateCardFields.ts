@@ -1,5 +1,5 @@
-import { getCardTemplate } from "./templates";
 import type { CardDocument, CardFieldKey, CardFields } from "./cardTypes";
+import { getCardTemplate } from "./templates";
 
 export class UnsupportedCardFieldError extends Error {
   constructor(field: string, templateId: string) {

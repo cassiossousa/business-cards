@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
-import { createMemoryHistory, createRouter } from "vue-router";
-import { defineComponent, h } from "vue";
 import { describe, expect, it } from "vitest";
+import { defineComponent, h } from "vue";
+import { createMemoryHistory, createRouter } from "vue-router";
 
 import type { CardProject } from "../../../../api/types";
 import ProjectListItem from "./ProjectListItem.vue";
@@ -126,7 +126,7 @@ describe("ProjectListItem", () => {
       isDeleting: true,
     });
 
-    expect(buttonByText(wrapper, "Deleting…").element.disabled).toBe(true);
+    expect(buttonByText(wrapper, "Deleting...").element.disabled).toBe(true);
     expect(buttonByText(wrapper, "Cancel").element.disabled).toBe(true);
   });
 });

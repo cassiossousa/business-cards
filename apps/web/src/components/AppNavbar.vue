@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { ref } from "vue";
-
-import AppSelect from "./AppSelect.vue";
 import {
   getThemePreference,
   setThemePreference,
   type ThemePreference,
 } from "../theme/theme";
+import AppSelect from "./AppSelect.vue";
 
 const themePreference = ref<ThemePreference>(getThemePreference());
 
@@ -78,7 +77,8 @@ function onThemeChange(value: string) {
   text-decoration: none;
 }
 
-.brand-link:focus-visible {
+.brand-link:focus-visible,
+.nav-link:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: var(--space-1);
   border-radius: var(--radius-sm);
@@ -113,12 +113,6 @@ function onThemeChange(value: string) {
 .nav-link[aria-current="page"] {
   color: var(--primary);
   font-weight: 550;
-}
-
-.nav-link:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: var(--space-1);
-  border-radius: var(--radius-sm);
 }
 
 .theme-control {

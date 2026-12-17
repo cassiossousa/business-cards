@@ -51,7 +51,7 @@
   --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
   /* Type scale: one token per size in use, frozen like the raw palette.
      -xs is fine print, -sm labels and controls, -base body text, and
-     -md…-xl are the sizes h3…h1 map to. */
+     -md...-xl are the sizes h3...h1 map to. */
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -120,5 +120,46 @@ body {
 @media (max-width: 560px) {
   .container {
     padding-inline: var(--space-4);
+  }
+}
+
+/* Shared card + form-field primitives: the small design-system surface
+   AGENTS.md section 9 asks for. They live here rather than in scoped
+   blocks because Vue scoped styles cannot share declarations across
+   components. */
+.card {
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field label {
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.field-hint {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .card {
+    padding: var(--space-4);
+  }
+
+  .field-list,
+  .template-options {
+    grid-template-columns: 1fr;
   }
 }

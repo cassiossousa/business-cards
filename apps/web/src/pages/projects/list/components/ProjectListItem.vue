@@ -69,7 +69,7 @@ function formatDate(isoDate: string): string {
         :disabled="isDeleting"
         @click="emit('confirm-delete')"
       >
-        {{ isDeleting ? "Deleting…" : "Confirm delete" }}
+        {{ isDeleting ? "Deleting..." : "Confirm delete" }}
       </AppButton>
 
       <AppButton
