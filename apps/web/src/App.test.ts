@@ -17,6 +17,7 @@ vi.mock("./api/projectsApi", async (importOriginal) => {
 vi.mock("./theme/theme", () => ({
   getThemePreference: vi.fn(() => "system"),
   setThemePreference: vi.fn(),
+  initTheme: vi.fn(),
 }));
 
 const listProjectsMock = vi.mocked(listProjects);

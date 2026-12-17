@@ -7,10 +7,13 @@ import {
   getProject,
   updateProject,
 } from "../../../api/projectsApi";
-import type { CardFields, CardTemplateId } from "../../../core/cards/cardTypes";
-import { createCardDocument } from "../../../core/cards/createCardDocument";
+import {
+  type CardFields,
+  type CardTemplateId,
+  createCardDocument,
+  updateCardFields,
+} from "../../../core/cards/cardTypes";
 import { getCardTemplate } from "../../../core/cards/templates";
-import { updateCardFields } from "../../../core/cards/updateCardFields";
 
 function hasValidQrUrl(value: string | undefined): boolean {
   if (!value) {
@@ -41,7 +44,7 @@ export function useProjectForm() {
 
   const name = ref("");
   const templateId = ref<CardTemplateId>("simple");
-  const fields = ref<CardFields>(createCardDocument("simple").fields);
+  const fields = ref(createCardDocument(getCardTemplate("simple")).fields);
 
   const isLoading = ref(false);
   const isSubmitting = ref(false);
@@ -59,7 +62,7 @@ export function useProjectForm() {
 
       name.value = "";
       templateId.value = "simple";
-      fields.value = createCardDocument("simple").fields;
+      fields.value = createCardDocument(getCardTemplate("simple")).fields;
       loadError.value = null;
       formError.value = null;
 
@@ -79,7 +82,7 @@ export function useProjectForm() {
           name.value = project.name;
           templateId.value = loadedTemplate;
           fields.value = createCardDocument(
-            loadedTemplate,
+            getCardTemplate(loadedTemplate),
             project.fields ?? {},
           ).fields;
         }
@@ -105,12 +108,13 @@ export function useProjectForm() {
     }
 
     templateId.value = nextTemplateId;
-    fields.value = createCardDocument(nextTemplateId).fields;
+    fields.value = createCardDocument(getCardTemplate(nextTemplateId)).fields;
     formError.value = null;
   }
 
   function changeFields(nextFields: CardFields): void {
     const document = updateCardFields(
+      getCardTemplate(templateId.value),
       {
         templateId: templateId.value,
         fields: fields.value,

@@ -2,13 +2,11 @@ import { randomUUID } from "node:crypto";
 
 import type Database from "better-sqlite3";
 import {
-  type CardProjectRow,
-  mapCardProjectRow,
-} from "./cardProjectRowMapper.js";
-import {
   type CardProjectFields,
+  type CardProjectRow,
   type CardTemplateId,
   createEmptyCardProjectFields,
+  mapCardProjectRow,
 } from "./cardProjectTypes.js";
 
 export interface CardProject {
