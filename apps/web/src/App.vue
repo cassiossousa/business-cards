@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import AppNavbar from "./components/AppNavbar.vue";
+import { initTheme } from "./theme/theme";
+
+initTheme();
 </script>
 
 <template>
