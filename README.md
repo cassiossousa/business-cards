@@ -1,3 +1,5 @@
+[English](README.md) | [Português (pt-BR)](README.pt-BR.md)
+
 # Business Cards
 
 Design and print business cards. The current milestone is a working full-stack
