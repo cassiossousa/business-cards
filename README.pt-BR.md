@@ -1,13 +1,37 @@
+---
+title: business-cards
+repo: https://github.com/cassiossousa/business-cards
+featured: true
+category: fullstack
+technologies:
+  - Vue 3
+  - TypeScript
+  - Vite
+  - Fastify
+  - SQLite
+  - Vitest
+summary:
+  - Frontend Vue 3 + TypeScript com Vite e Vue Router
+  - API Fastify + TypeScript com persistência em SQLite (better-sqlite3)
+  - Temas claro, escuro e do sistema persistidos no localStorage
+  - Arquitetura em camadas: UI/HTTP, service (validação), repository (SQL)
+highlights:
+  - Separação em camadas service/repository com testes HTTP via `inject` do Fastify
+  - Thresholds de cobertura de 70% por arquivo aplicados pelo Vitest na CI
+  - Conventional Commits + commitlint, ESLint, Prettier e git hooks via Husky
+---
+
 [English](README.md) | [Português (pt-BR)](README.pt-BR.md)
 
 # Business Cards
 
-Crie e imprima cartões de visita. A entrega atual é uma base full-stack
-funcional: é possível criar, listar e excluir projetos de cartão com nome,
-usando um frontend em Vue, uma API em Fastify e persistência em SQLite. A
-interface oferece temas claro, escuro e do sistema no cabeçalho; a escolha
-fica salva localmente e o padrão segue a configuração do seu sistema
-operacional.
+Crie e imprima cartões de visita.
+
+A entrega atual é uma base full-stack funcional: é possível criar, listar e
+excluir projetos de cartão com nome, usando um frontend em Vue, uma API em
+Fastify e persistência em SQLite. A interface oferece temas claro, escuro e do
+sistema no cabeçalho; a escolha fica salva localmente e o padrão segue a
+configuração do seu sistema operacional.
 
 ## Pré-requisitos
 
