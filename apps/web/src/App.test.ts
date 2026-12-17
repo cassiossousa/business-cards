@@ -1,9 +1,8 @@
 import { flushPromises, mount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createMemoryHistory } from "vue-router";
-
-import { listProjects } from "./api/projectsApi";
 import App from "./App.vue";
+import { listProjects } from "./api/projectsApi";
 import { createAppRouter } from "./router";
 import { getThemePreference, setThemePreference } from "./theme/theme";
 

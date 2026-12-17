@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
+import { describe, expect, it } from "vitest";
 import { defineComponent, h } from "vue";
 import { createMemoryHistory, createRouter } from "vue-router";
-import { describe, expect, it } from "vitest";
 
 import ProjectFormPanel from "./ProjectFormPanel.vue";
 
@@ -100,7 +100,7 @@ describe("ProjectFormPanel", () => {
   it("shows a loading state without rendering the form", async () => {
     const wrapper = await mountPanel({ isLoading: true });
 
-    expect(wrapper.get('[role="status"]').text()).toBe("Loading project…");
+    expect(wrapper.get('[role="status"]').text()).toBe("Loading project...");
     expect(wrapper.find("form").exists()).toBe(false);
   });
 
@@ -183,7 +183,7 @@ describe("ProjectFormPanel", () => {
   it("shows the creating label while a new project is submitting", async () => {
     const wrapper = await mountPanel({ isSubmitting: true });
 
-    expect(wrapper.text()).toContain("Creating…");
+    expect(wrapper.text()).toContain("Creating...");
   });
 
   it("shows the saving label while an existing project is submitting", async () => {
@@ -192,6 +192,6 @@ describe("ProjectFormPanel", () => {
       isSubmitting: true,
     });
 
-    expect(wrapper.text()).toContain("Saving…");
+    expect(wrapper.text()).toContain("Saving...");
   });
 });

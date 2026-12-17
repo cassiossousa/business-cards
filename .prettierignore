@@ -1,0 +1,17 @@
+# dev-standards submodule and vendored canonical content - canonical bytes,
+# managed by the drift gate; repo linters must never rewrite them.
+.standards/
+# AGENTS.md embeds canonical dev-standards marker blocks - same reason.
+AGENTS.md
+scripts/
+orchestrators/
+lint-staged.config.mjs
+commitlint.config.mjs
+.husky/
+.devin/
+.agents/
+
+# Build/test output
+coverage/
+dist/
+data/

@@ -7,10 +7,23 @@ import {
   getProject,
   updateProject,
 } from "../../../api/projectsApi";
-import { createCardDocument } from "../../../core/cards/createCardDocument";
 import type { CardFields, CardTemplateId } from "../../../core/cards/cardTypes";
-import { updateCardFields } from "../../../core/cards/updateCardFields";
+import { createCardDocument } from "../../../core/cards/createCardDocument";
 import { getCardTemplate } from "../../../core/cards/templates";
+import { updateCardFields } from "../../../core/cards/updateCardFields";
+
+function hasValidQrUrl(value: string | undefined): boolean {
+  if (!value) {
+    return false;
+  }
+
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
 
 export function useProjectForm() {
   const route = useRoute();
@@ -107,19 +120,6 @@ export function useProjectForm() {
 
     fields.value = document.fields;
     formError.value = null;
-  }
-
-  function hasValidQrUrl(value: string | undefined): boolean {
-    if (!value) {
-      return false;
-    }
-
-    try {
-      const url = new URL(value);
-      return url.protocol === "https:" || url.protocol === "http:";
-    } catch {
-      return false;
-    }
   }
 
   async function saveProject(): Promise<void> {

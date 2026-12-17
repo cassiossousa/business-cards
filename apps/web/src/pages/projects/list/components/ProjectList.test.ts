@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils";
-import { createMemoryHistory, createRouter } from "vue-router";
-import { defineComponent, h } from "vue";
 import { describe, expect, it } from "vitest";
+import { defineComponent, h } from "vue";
+import { createMemoryHistory, createRouter } from "vue-router";
 
 import type { CardProject } from "../../../../api/types";
 import ProjectList from "./ProjectList.vue";
@@ -111,7 +111,7 @@ describe("ProjectList", () => {
 
     const deletingButton = wrapper
       .findAll("button")
-      .find((button) => button.text() === "Deleting…");
+      .find((button) => button.text() === "Deleting...");
 
     expect(deletingButton).toBeDefined();
     expect(deletingButton!.element.disabled).toBe(true);

@@ -1,6 +1,6 @@
-import { simpleTemplate } from "./simple";
-import { qrCodeTemplate } from "./qrCode";
 import type { CardTemplateDefinition, CardTemplateId } from "../cardTypes";
+import { qrCodeTemplate } from "./qrCode";
+import { simpleTemplate } from "./simple";
 
 export const CARD_TEMPLATES: readonly CardTemplateDefinition[] = [
   simpleTemplate,

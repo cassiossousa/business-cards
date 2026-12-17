@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import CardFieldsEditor from "./components/CardFieldsEditor.vue";
 import CardTemplatePicker from "./components/CardTemplatePicker.vue";
-import ProjectFormPanel from "./components/ProjectFormPanel.vue";
 import ProjectFormHeader from "./components/ProjectFormHeader.vue";
+import ProjectFormPanel from "./components/ProjectFormPanel.vue";
 import ProjectTemplateSummary from "./components/ProjectTemplateSummary.vue";
 import { useProjectForm } from "./useProjectForm";
 

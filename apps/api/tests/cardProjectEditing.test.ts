@@ -23,19 +23,19 @@ afterEach(async () => {
   database.close();
 });
 
+async function createProject(name: string): Promise<CardProject> {
+  const response = await app.inject({
+    method: "POST",
+    url: "/api/projects",
+    payload: { name },
+  });
+
+  expect(response.statusCode).toBe(201);
+
+  return response.json<CardProject>();
+}
+
 describe("Card project editing routes", () => {
-  async function createProject(name: string): Promise<CardProject> {
-    const response = await app.inject({
-      method: "POST",
-      url: "/api/projects",
-      payload: { name },
-    });
-
-    expect(response.statusCode).toBe(201);
-
-    return response.json<CardProject>();
-  }
-
   it("retrieves an existing project by ID", async () => {
     const created = await createProject("Studio cards");
 

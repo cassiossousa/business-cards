@@ -22,7 +22,7 @@ const emit = defineEmits<{
 <template>
   <section class="card" aria-labelledby="project-form-title">
     <p v-if="isLoading" class="state-panel" role="status" aria-busy="true">
-      Loading project…
+      Loading project...
     </p>
 
     <template v-else-if="loadError">
@@ -84,8 +84,8 @@ const emit = defineEmits<{
           {{
             isSubmitting
               ? isEditing
-                ? "Saving…"
-                : "Creating…"
+                ? "Saving..."
+                : "Creating..."
               : isEditing
                 ? "Save changes"
                 : "Create project"
@@ -100,11 +100,6 @@ const emit = defineEmits<{
 .card {
   display: grid;
   gap: var(--space-5);
-  padding: var(--space-6);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
 }
 
 .card form {
@@ -117,23 +112,8 @@ const emit = defineEmits<{
   font: var(--font-h3);
 }
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.field label {
-  color: var(--text-primary);
-  font-size: var(--text-sm);
-  font-weight: 500;
-}
-
 .field-hint {
   margin: 0;
-  color: var(--text-secondary);
-  font-size: var(--text-xs);
-  line-height: 1.5;
 }
 
 .form-feedback {
@@ -169,10 +149,6 @@ const emit = defineEmits<{
 }
 
 @media (max-width: 560px) {
-  .card {
-    padding: var(--space-4);
-  }
-
   .form-actions {
     flex-direction: column-reverse;
   }

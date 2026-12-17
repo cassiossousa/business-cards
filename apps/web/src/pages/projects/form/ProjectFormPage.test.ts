@@ -1,15 +1,14 @@
 import { flushPromises, mount, type VueWrapper } from "@vue/test-utils";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, h } from "vue";
 import { createMemoryHistory, createRouter } from "vue-router";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-
-import type { CardProject } from "../../../api/types";
 import {
   ApiError,
   createProject,
   getProject,
   updateProject,
 } from "../../../api/projectsApi";
+import type { CardProject } from "../../../api/types";
 import ProjectFormPage from "./ProjectFormPage.vue";
 
 const ProjectsStub = defineComponent({

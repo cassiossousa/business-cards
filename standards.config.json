@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "submodulePath": ".standards",
+  "profile": "full",
+  "agentsMd": {
+    "file": "AGENTS.md",
+    "fragments": ["universal-rules", "commit-hygiene", "green-ci"]
+  },
+  "gateConfig": {
+    "duplicateCode": {
+      "dirs": ["scripts", "orchestrators", "apps/api/src", "apps/web/src"],
+      "ignore": [
+        "**/coverage/**",
+        "**/dist/**",
+        "**/*.test.*",
+        "**/tests/**",
+        "**/test/**"
+      ]
+    },
+    "scriptOrchestration": {
+      "singleProcessGates": [
+        "scripts/check-diff-size.mjs",
+        "scripts/check-duplicate-code.mjs",
+        "scripts/check-tree.mjs"
+      ]
+    },
+    "verify": {
+      "nestedParallel": [],
+      "longRunning": ["lint", "tsc", "test", "build", "prettier:check"],
+      "suites": {
+        "all": [
+          "lint",
+          "tsc",
+          "test",
+          "build",
+          "prettier:check",
+          "check-ascii",
+          "check-data-literals",
+          "check-dependency-versions",
+          "check-diff-size",
+          "check-duplicate-code",
+          "check-environment-variables",
+          "check-gate-specs",
+          "check-script-orchestration",
+          "check-single-use-files",
+          "check-supply-chain",
+          "check-tree",
+          "check-vocabulary",
+          "check-secrets",
+          "confirm-allowlist",
+          "check-standards-drift"
+        ],
+        "push": [
+          "lint",
+          "tsc",
+          "prettier:check",
+          "check-ascii",
+          "check-data-literals",
+          "check-environment-variables",
+          "check-gate-specs",
+          "confirm-allowlist",
+          "check-dependency-versions",
+          "check-vocabulary",
+          "check-standards-drift",
+          "check-duplicate-code",
+          "check-single-use-files",
+          "check-script-orchestration",
+          "check-supply-chain",
+          "check-diff-size"
+        ],
+        "agent": [
+          "lint",
+          "tsc",
+          "check-tree",
+          "check-ascii",
+          "check-data-literals",
+          "confirm-allowlist"
+        ]
+      }
+    }
+  }
+}

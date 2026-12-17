@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { CARD_TEMPLATES } from "../../../../core/cards/templates";
 import type { CardTemplateId } from "../../../../core/cards/cardTypes";
+import { CARD_TEMPLATES } from "../../../../core/cards/templates";
 
 defineProps<{
   modelValue: CardTemplateId;
@@ -122,11 +122,5 @@ function selectTemplate(templateId: CardTemplateId): void {
   color: var(--text-secondary);
   font-size: var(--text-xs);
   line-height: 1.5;
-}
-
-@media (max-width: 560px) {
-  .template-options {
-    grid-template-columns: 1fr;
-  }
 }
 </style>

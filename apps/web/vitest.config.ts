@@ -22,6 +22,9 @@ export default defineConfig({
         "src/main.ts",
         // Pure type declarations; no runtime behavior to cover.
         "src/api/types.ts",
+        // Domain type declarations plus `as const` vocabularies that exist
+        // only to derive their union types - no runtime behavior to cover.
+        "src/core/cards/cardTypes.ts",
         "vite.config.ts",
         "vitest.config.ts",
       ],

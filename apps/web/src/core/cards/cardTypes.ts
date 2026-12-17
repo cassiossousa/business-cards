@@ -5,6 +5,9 @@ export type CardFieldKey =
 
 export type CardFieldInputType = "text" | "email" | "tel" | "url";
 
+export const CARD_TEXT_ALIGNS = ["left", "center", "right"] as const;
+export type CardTextAlign = (typeof CARD_TEXT_ALIGNS)[number];
+
 export interface CardFieldDefinition {
   key: CardFieldKey;
   label: string;
@@ -37,7 +40,7 @@ export interface TemplateTextElement extends PositionedElement {
   fontFamily: string;
   fontWeight: number;
   color: string;
-  align: "left" | "center" | "right";
+  align: CardTextAlign;
 }
 
 export interface TemplateShapeElement extends PositionedElement {
@@ -70,7 +73,7 @@ export interface RenderedTextElement extends PositionedElement {
   fontFamily: string;
   fontWeight: number;
   color: string;
-  align: "left" | "center" | "right";
+  align: CardTextAlign;
 }
 
 export interface RenderedShapeElement extends PositionedElement {

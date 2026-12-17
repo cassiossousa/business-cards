@@ -1,8 +1,8 @@
-export type ThemePreference = "light" | "dark" | "system";
+export const THEME_PREFERENCES = ["light", "dark", "system"] as const;
+export type ThemePreference = (typeof THEME_PREFERENCES)[number];
 export type EffectiveTheme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
-const PREFERENCES: readonly ThemePreference[] = ["light", "dark", "system"];
 
 let preference: ThemePreference = "system";
 let mediaQuery: MediaQueryList | null = null;
@@ -16,7 +16,7 @@ function systemTheme(): EffectiveTheme {
 function readStoredPreference(): ThemePreference {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return PREFERENCES.find((value) => value === stored) ?? "system";
+    return THEME_PREFERENCES.find((value) => value === stored) ?? "system";
   } catch {
     // Storage can be unavailable (private browsing); fall back to system.
     return "system";
