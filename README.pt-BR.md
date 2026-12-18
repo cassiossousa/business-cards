@@ -18,9 +18,9 @@ summary:
   - Temas claro, escuro e do sistema persistidos no localStorage
   - "Arquitetura em camadas: UI/HTTP, service (validação), repository (SQL)"
 highlights:
-  - Separação em camadas service/repository com testes HTTP via `inject` do Fastify
-  - Thresholds de cobertura de 70% por arquivo aplicados pelo Vitest na CI
-  - Conventional Commits + commitlint, ESLint, Prettier e git hooks via Husky
+  - Arquitetura service/repository em camadas com testes HTTP via inject do Fastify
+  - Thresholds de cobertura de 70% por arquivo na CI com Vitest
+  - Conventional Commits aplicados via commitlint e Husky
 ---
 
 [English](README.md) | [Português (pt-BR)](README.pt-BR.md)
