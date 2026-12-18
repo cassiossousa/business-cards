@@ -18,9 +18,9 @@ summary:
   - Light, dark, and system color themes persisted in localStorage
   - "Layered architecture: UI/HTTP, service (validation), repository (SQL)"
 highlights:
-  - Layered service/repository separation with Fastify `inject` HTTP tests
-  - 70% per-file coverage thresholds enforced by Vitest in CI
-  - Conventional Commits + commitlint, ESLint, Prettier, and Husky git hooks
+  - Layered service/repository architecture with Fastify inject HTTP tests
+  - 70% per-file coverage thresholds in CI via Vitest
+  - Conventional Commits enforced via commitlint and Husky
 ---
 
 [English](README.md) | [Português (pt-BR)](README.pt-BR.md)
