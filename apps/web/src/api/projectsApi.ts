@@ -21,19 +21,16 @@ export class ApiError extends Error {
   }
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
 function toApiError(status: number, body: unknown): ApiError {
-  if (
-    typeof body === "object" &&
-    body !== null &&
-    "error" in body &&
-    typeof body.error === "object" &&
-    body.error !== null &&
-    "code" in body.error &&
-    "message" in body.error &&
-    typeof body.error.code === "string" &&
-    typeof body.error.message === "string"
-  ) {
-    return new ApiError(body.error.code, body.error.message, status);
+  if (isRecord(body) && isRecord(body.error)) {
+    const { code, message } = body.error;
+    if (typeof code === "string" && typeof message === "string") {
+      return new ApiError(code, message, status);
+    }
   }
 
   return new ApiError("UNKNOWN", "The request failed.", status);
