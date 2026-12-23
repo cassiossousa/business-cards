@@ -1,3 +1,4 @@
+import cassiossPlugin from "@cassioss/eslint-plugin";
 import js from "@eslint/js";
 import importX from "eslint-plugin-import-x";
 import pluginVue from "eslint-plugin-vue";
@@ -34,6 +35,9 @@ export default tseslint.config(
     },
   },
   ...tseslint.configs.recommended,
+  // Before pluginVue so its vue-eslint-parser stays authoritative for .vue;
+  // the plugin's stub parser only claims non-JS files not claimed later.
+  ...cassiossPlugin.configs.recommended,
   ...pluginVue.configs["flat/recommended"],
   {
     files: ["apps/api/**/*.{ts,js}"],
@@ -62,6 +66,9 @@ export default tseslint.config(
     },
   },
   {
+    // Scoped to .vue: the plugin's `files: ["**"]` stub-parser block makes
+    // ESLint lint every file type, and these rules only exist for SFCs.
+    files: ["**/*.vue"],
     rules: {
       // Prettier owns formatting; turn off Vue rules that would fight it.
       "vue/html-self-closing": "off",
@@ -74,6 +81,9 @@ export default tseslint.config(
     },
   },
   {
+    // Scoped to lintable sources: with the plugin's stub parser, unscoped
+    // rules would also run against .md/.json/etc and crash on empty ASTs.
+    files: ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,vue}"],
     rules: {
       // Type-only bindings must use an inline `type` specifier, auto-fixable.
       "@typescript-eslint/consistent-type-imports": [
@@ -122,6 +132,17 @@ export default tseslint.config(
         {
           max: 400,
         },
+      ],
+    },
+  },
+  {
+    // `.devin/hooks.v1.example.json` documents the v1 hooks format - the
+    // version segment is the point of the filename, not an ordinal suffix.
+    files: ["**"],
+    rules: {
+      "@cassioss/no-filename-number-suffix": [
+        "error",
+        { allowRegex: ["^v\\d+$"] },
       ],
     },
   },

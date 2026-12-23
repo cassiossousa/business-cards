@@ -47,6 +47,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@cassioss/eslint-plugin": "^0.0.11",
     "@commitlint/cli": "21.2.3",
     "@commitlint/config-conventional": "21.2.3",
     "@eslint/js": "10.0.1",
