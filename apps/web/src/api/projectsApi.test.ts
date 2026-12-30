@@ -49,22 +49,24 @@ describe("listProjects", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    const failure = await listProjects().catch((error: unknown) => error);
+    const failure = listProjects();
 
-    expect(failure).toBeInstanceOf(ApiError);
-    expect((failure as ApiError).code).toBe("INVALID_NAME");
-    expect((failure as ApiError).message).toBe("Enter a project name.");
-    expect((failure as ApiError).status).toBe(400);
+    await expect(failure).rejects.toThrow(ApiError);
+    await expect(failure).rejects.toMatchObject({
+      code: "INVALID_NAME",
+      message: "Enter a project name.",
+      status: 400,
+    });
   });
 
   it("throws a NETWORK ApiError when the server is unreachable", async () => {
     fetchMock.mockRejectedValueOnce(new TypeError("fetch failed"));
     vi.stubGlobal("fetch", fetchMock);
 
-    const failure = await listProjects().catch((error: unknown) => error);
+    const failure = listProjects();
 
-    expect(failure).toBeInstanceOf(ApiError);
-    expect((failure as ApiError).code).toBe("NETWORK");
+    await expect(failure).rejects.toThrow(ApiError);
+    await expect(failure).rejects.toMatchObject({ code: "NETWORK" });
   });
 
   it("throws an UNKNOWN ApiError when the error body is not JSON", async () => {
@@ -73,11 +75,13 @@ describe("listProjects", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    const failure = await listProjects().catch((error: unknown) => error);
+    const failure = listProjects();
 
-    expect(failure).toBeInstanceOf(ApiError);
-    expect((failure as ApiError).code).toBe("UNKNOWN");
-    expect((failure as ApiError).status).toBe(502);
+    await expect(failure).rejects.toThrow(ApiError);
+    await expect(failure).rejects.toMatchObject({
+      code: "UNKNOWN",
+      status: 502,
+    });
   });
 });
 
@@ -130,11 +134,9 @@ describe("deleteProject", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    const failure = await deleteProject("missing").catch(
-      (error: unknown) => error,
-    );
+    const failure = deleteProject("missing");
 
-    expect(failure).toBeInstanceOf(ApiError);
-    expect((failure as ApiError).code).toBe("NOT_FOUND");
+    await expect(failure).rejects.toThrow(ApiError);
+    await expect(failure).rejects.toMatchObject({ code: "NOT_FOUND" });
   });
 });
