@@ -43,8 +43,12 @@ export function setThemePreference(next: ThemePreference): void {
   preference = next;
   try {
     localStorage.setItem(STORAGE_KEY, next);
-  } catch {
+  } catch (error) {
     // Keep the in-memory choice even when persistence is unavailable.
+    console.warn(
+      "theme: preference not persisted (storage unavailable)",
+      error,
+    );
   }
   applyTheme();
 }

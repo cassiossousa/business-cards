@@ -16,7 +16,9 @@
         var stored = null;
         try {
           stored = localStorage.getItem("theme");
-        } catch (error) {}
+        } catch (error) {
+          stored = null;
+        }
         var dark =
           stored === "dark" ||
           (stored !== "light" &&
