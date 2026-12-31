@@ -35,6 +35,7 @@
     "check-diff-size": "node scripts/check-diff-size.mjs",
     "check-duplicate-code": "node scripts/check-duplicate-code.mjs",
     "check-environment-variables": "node scripts/check-environment-variables.mjs",
+    "check-failure-masking": "node scripts/check-failure-masking.mjs",
     "check-gate-specs": "node scripts/check-gate-specs.mjs",
     "check-script-orchestration": "node scripts/check-script-orchestration.mjs",
     "check-single-use-files": "node scripts/check-single-use-files.mjs",

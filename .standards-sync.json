@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "submoduleSha": "0c201f358de841973eec753b956b61078ea4570e",
+  "submoduleSha": "a482e8ca2d55ac5cd834cbb7f3651fc36cf03a2f",
   "files": {
     ".agents/agents/pr-writer.md": "9c273832cdb7810bbb1487fe7c98f89bc726c824fb251fdf792a3fb746cd36fd",
     ".agents/agents/reviewer.md": "3b9fd54a0f486ff77457ad9d737c43400b242a110d64c7753428ee98cbdd529c",
@@ -40,6 +40,8 @@
     "scripts/check-duplicate-code.spec.mjs": "4338dc032e271510e799606ada839b2a6fbc129ff1afc34cde862108bd9db8b0",
     "scripts/check-environment-variables.mjs": "97b6baa37e8653909a675adcc28bb63e9dc3144361b7aa7a1a816cd22927db27",
     "scripts/check-environment-variables.spec.mjs": "d24e3d3c41acee95890e18c96aa84c7167ca2ef525e1107a6e28fddafd3ee9b1",
+    "scripts/check-failure-masking.mjs": "b7aec8698c0301c28386788778228635515c46f246dc01d6cd2467d4322d604b",
+    "scripts/check-failure-masking.spec.mjs": "87f24b633956fca948d558fc14460e95fc969508e21ab6c768aedd6baec03202",
     "scripts/check-gate-lib.mjs": "a60864e1921b07f7c5e00141af9dd5f4ebba0a5c4c3643be62205f29a1c97a35",
     "scripts/check-gate-lib.spec.mjs": "1195955e67256c5c07ad014af0c1809818dd9a0e6ec1d510bb3ce3e9038a86c2",
     "scripts/check-gate-specs.mjs": "5f09263e349458ccfbc4901395996e959a34f1bddf5e8b89e80e193a1dfd68dc",
@@ -99,6 +101,6 @@
     "scripts/verify-suites.mjs": "546ee8a2d3193eeba6fc28a8495b9f646c20028e4097d505727bfacc8fad835c",
     "scripts/verify-suites.spec.mjs": "9043539881d3b302cdea06d0c33817d426c9a2cf25b41472049de73c9216f0ee",
     "scripts/vocabulary-ast.mjs": "db4339b5d79fd57ddb6ce47b3df5d04be8686f771fb442a5335dc3573967cae8",
-    "scripts/walk.mjs": "afb56487010f419df3abd8243db4fa4102ee9c77003af210d91cb7e184cfb8ef"
+    "scripts/walk.mjs": "85462c7aab53079e8295b830ae8fd9713bb8fa4a4bd2061aba2008522d6d2956"
   }
 }
